@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filipinolohiya — Ang Taon sa mga Salita</title>
+  <meta name="description" content="Filipinolohiya: a Wrapped-style story of Filipino words that hold feelings English can't — set to Lifetime by Ben&Ben." />
+  <meta name="theme-color" content="#0A1F5C" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230A1F5C'/><circle cx='50' cy='50' r='26' fill='%23FFD23F'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="hero__shapes" aria-hidden="true">
+      <span class="shape sun"></span>
+      <span class="shape ring"></span>
+      <span class="shape pill"></span>
+      <span class="shape star">✦</span>
+      <span class="shape star s2">✦</span>
+    </div>
+
+    <p class="eyebrow">Wrapped · 2026 · Edisyong Filipino</p>
+    <h1 class="hero__title">
+      <span class="line">Filipino</span>
+      <span class="line line--outline">lohiya</span>
+    </h1>
+    <p class="hero__lede">
+      Isang taon ng damdamin,<br />
+      <em>sinabi sa mga salitang walang katumbas.</em>
+    </p>
+
+    <div class="hero__cta">
+      <button class="btn btn--sun" id="startStory">
+        <span class="btn__icon">▶</span> Simulan ang Wrapped
+      </button>
+      <a class="btn btn--ghost" href="#salita">Tingnan ang mga salita ↓</a>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+  </header>
+
+  <!-- ============ GLOSSARY ============ -->
+  <main class="glossary" id="salita">
+    <div class="glossary__head">
+      <h2>Lahat ng <em>salita</em></h2>
+      <p>Mga salitang Filipino na hindi kayang isalin nang buo. Pindutin ang isang kard para buksan.</p>
+      <label class="search">
+        <span class="sr-only">Hanapin</span>
+        <input id="search" type="search" placeholder="Hanapin ang salita…" autocomplete="off" />
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__big">Hanggang <em>habambuhay.</em></p>
+    <p class="footer__small">
+      Music: “Lifetime (Reimagined)” by Ben&amp;Ben, played through the official Spotify embed.
+      Fan-made project, not affiliated with Spotify, Ben&amp;Ben or Sony Music.
+      Made by <a href="https://rylsher.dev" target="_blank" rel="noopener">Richie De Guzman</a>.
+    </p>
+  </footer>
+
+  <!-- ============ STORY (Wrapped) ============ -->
+  <section class="story" id="story" aria-hidden="true" aria-label="Filipinolohiya Wrapped story">
+    <div class="story__bars" id="bars"></div>
+    <button class="story__close" id="closeStory" aria-label="Isara">✕</button>
+    <div class="story__stage" id="stage"></div>
+    <button class="story__nav story__nav--prev" id="prev" aria-label="Nakaraan"></button>
+    <button class="story__nav story__nav--next" id="next" aria-label="Susunod"></button>
+    <button class="story__pause" id="pauseStory" aria-label="I-pause">❚❚</button>
+  </section>
+
+  <!-- ============ NOW PLAYING ============ -->
+  <aside class="player" id="player">
+    <div class="player__label">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      Now playing · Lifetime
+    </div>
+    <div class="player__embed" id="embed"></div>
+    <button class="player__toggle" id="playerToggle" aria-label="Itago ang player">–</button>
+  </aside>
+
+  <script src="script.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>
