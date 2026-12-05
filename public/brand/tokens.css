@@ -1,0 +1,45 @@
+/* =========================================================
+   Filipinolohiya — brand tokens (v3, "Isinalin")
+   One source of truth for the brand kit and the site.
+   Blue and yellow from "Lifetime"; paper and ink for reading.
+   ========================================================= */
+:root {
+  /* brand */
+  --dagat:  #0A1F5C;  /* deep blue — the brand colour: icon, hero, Wrapped */
+  --gabi:   #06123A;  /* night — deepest surface                           */
+  --langit: #1F47D6;  /* sky blue — the caret and the Filipino word on paper */
+  --ulap:   #9CC2FF;  /* cloud — labels on blue                             */
+  --araw:   #FFD23F;  /* sun — the caret on blue, the one main button       */
+
+  /* reading */
+  --papel: #F6F3EC;   /* paper — every reading surface    */
+  --tinta: #15171C;   /* ink — text                       */
+  --abo:   #62646E;   /* grey — secondary text, English   */
+  --guhit: #DCD6C8;   /* rule — hairlines                 */
+  --puti:  #FFFFFF;   /* white — raised surfaces          */
+
+  /* roles */
+  --salin: var(--langit);   /* the translated word, on paper */
+
+  /* type */
+  --sans:  "Archivo", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+
+  /* 8-point space, one motion curve */
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s6: 3rem; --s8: 4rem; --s12: 6rem;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  --dur: .2s;
+  --radius: 6px;
+}
+
+/* dark reading surfaces: night paper, cloud-blue translations */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #0B1330;
+    --tinta: #ECE6D6;
+    --abo:   #A3A9C2;
+    --guhit: #263158;
+    --puti:  #101A3D;
+    --salin: var(--ulap);
+  }
+}
