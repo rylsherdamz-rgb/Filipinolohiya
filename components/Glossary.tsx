@@ -58,7 +58,7 @@ export default function Glossary() {
       <div className="gloss__head">
         <p className="kicker">Ang glosaryo</p>
         <h2 id="salita-h">Lahat ng {ENTRIES.length} na salita.</h2>
-        <p>Hanapin ayon sa salita, kahulugan o pangalan. Pindutin ang <kbd>/</kbd> para maghanap kahit saan.</p>
+        <p className="lead">Hanapin ayon sa salita, kahulugan o pangalan. Pindutin ang <kbd>/</kbd> para maghanap kahit saan.</p>
       </div>
 
       <div className="gloss__tools">

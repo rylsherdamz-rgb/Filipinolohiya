@@ -50,7 +50,7 @@ export default function Gallery() {
     <div className="gallery__lead">
       <p className="kicker">Sampung salita</p>
       <h2>Mga salitang araw-araw nating naririnig.</h2>
-      <p>Mula motherboard hanggang spaghetti code: ilan sa mga salitang pinili ng klase, sa sarili nilang paliwanag.</p>
+      <p className="lead">Mula motherboard hanggang spaghetti code: ilan sa mga salitang pinili ng klase, sa sarili nilang paliwanag.</p>
     </div>
   );
 

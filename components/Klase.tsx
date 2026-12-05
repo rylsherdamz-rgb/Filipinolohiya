@@ -13,7 +13,7 @@ export default function Klase() {
       <div className="klase__head">
         <p className="kicker">Ang klase</p>
         <h2 id="klase-h">{PEOPLE.length} na estudyante, tig-tatlong salita.</h2>
-        <p>Pindutin ang isang pangalan para makita ang Wrapped niya.</p>
+        <p className="lead">Pindutin ang isang pangalan para makita ang Wrapped niya.</p>
       </div>
       <ol className="klase__list">
         {PEOPLE.map((p, i) => (

@@ -3,7 +3,7 @@ import { Archivo, Source_Serif_4 } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 const serif = Source_Serif_4({
   subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"],
   variable: "--font-serif", display: "swap",

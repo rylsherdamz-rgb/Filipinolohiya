@@ -63,12 +63,16 @@ export default function ClassStory() {
               {c.label} <tspan className="dots__n">{c.n}</tspan>
             </motion.text>
           ))}
-          {PICKS.map((pk, i) => (
-            <motion.circle key={pk.key}
-              className={`dot${IS_DOUBLE.has(pk.term) ? " is-double" : ""}${E[pk.term].cat === TOP.k ? " is-top" : ""}`}
-              initial={false} animate={dots[i]}
-              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 60, damping: 15, mass: 0.9, delay: (i % 54) * 0.006 + pk.j * 0.04 }} />
-          ))}
+          {PICKS.map((pk, i) => {
+            const d = dots[i];
+            // moved with transforms (GPU), on one smooth curve, in a left-to-right wave
+            return (
+              <motion.circle key={pk.key} cx={0} cy={0}
+                className={`dot${IS_DOUBLE.has(pk.term) ? " is-double" : ""}${E[pk.term].cat === TOP.k ? " is-top" : ""}`}
+                initial={false} animate={{ x: d.cx, y: d.cy, r: d.r, opacity: d.opacity }}
+                transition={reduce ? { duration: 0 } : { duration: 1.1, ease: [0.65, 0, 0.35, 1], delay: (d.cx / W) * 0.35 + (d.cy / H) * 0.15 }} />
+            );
+          })}
         </svg>
       </div>
       <div className="story__steps">
