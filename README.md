@@ -3,7 +3,6 @@
 The technical words chosen by BSCS 1-3, each explained in Filipino and credited to the classmate who picked it.
 
 - **Hero:** a parallax opening where terms rise letter by letter (a new random set on every visit).
-- **Mga salita:** all 158 words, A to Z, as one long sideways row of cards that moves as you scroll down, with a letter and progress meter.
 - **Glosaryo:** search, field filters, an A–Z bar and the `/` shortcut. Tap a classmate's name to see only their words.
 - **Ang klase:** all 54 students and the three words each one chose.
 - **Data:** `lib/data.ts`. `ROSTER` holds each student and their three words (from the class sheet). `TERMS` holds the field and kahulugan for every word. Every word in `ROSTER` needs an entry in `TERMS`.

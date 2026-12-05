@@ -6,7 +6,6 @@ import { Wordmark } from "./Brand";
 import { useScrollTo } from "./scroll";
 
 const LINKS = [
-  { id: "mga-salita", label: "Mga salita" },
   { id: "klase", label: "Ang klase" },
 ] as const;
 const ease = [0.2, 0, 0, 1] as const;

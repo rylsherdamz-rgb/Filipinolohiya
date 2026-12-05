@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ENTRIES, CAT_COUNTS, CATS, type Entry } from "@/lib/derive";
 import type { CatKey } from "@/lib/data";
@@ -107,7 +108,7 @@ export default function Glossary() {
                     initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}>
                     <p className="entry__head">
-                      <b>{e.term}</b>
+                      <Link href={`/salita/${e.slug}/`}><b>{e.term}</b></Link>
                     </p>
                     <p className="entry__def"><span className="entry__cat">{CATS[e.cat]}.</span> {e.def}</p>
                     <p className="entry__by">

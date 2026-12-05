@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll, useTransform, useReducedMotion, type MotionValue } from "motion/react";
 import { ENTRIES, PEOPLE, CATS, joinNames, type Entry } from "@/lib/derive";
 import { Caret, Wordmark } from "./Brand";
@@ -24,19 +25,21 @@ function draw(seed: number) {
   const order = ENTRIES.map(e => e);
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const layers: Word[][] = [0, 1, 2].map(() => Array.from({ length: 16 }, () => ({
-    t: ENTRIES[Math.floor(r() * N)].term, x: r() * 92, y: r() * 150,
+    t: ENTRIES[Math.floor(r() * N)].term, x: r() * 92, y: r() * 48,
   })));
   return { order, layers };
 }
-const SPEED = ["-25%", "-55%", "-95%"];
+/* screens of drift per screen scrolled: far words crawl, near words outrun the scroll */
+const SPEED = [0.45, 0.9, 1.6];
 
+/* each layer is two identical screen-tall tiles, so it loops without a seam */
 function Layer({ p, depth, words }: { p: MotionValue<number>; depth: number; words: Word[] }) {
-  const y = useTransform(p, [0, 1], ["0%", SPEED[depth]]);
+  const y = useTransform(p, v => `${-((v * U * SPEED[depth]) % 1) * 50}%`);
   return (
     <motion.div className={`drift drift--${depth}`} style={{ y }} aria-hidden="true">
-      {words.map((w, i) => (
-        <span key={i} style={{ left: `${w.x}%`, top: `${w.y}%` }}>{w.t}</span>
-      ))}
+      {[0, 50].flatMap(off => words.map((w, i) => (
+        <span key={`${off}-${i}`} style={{ left: `${w.x}%`, top: `${w.y + off}%` }}>{w.t}</span>
+      )))}
     </motion.div>
   );
 }
@@ -151,7 +154,8 @@ export default function Hero() {
         </motion.p>
         <motion.div className="hero__meter" style={{ opacity: meterO }}>
           <span className="hero__count" aria-hidden="true">{pad(Math.max(1, at + 1))} / {N}</span>
-          <button type="button" className="hero__skip" onClick={() => scrollTo("mga-salita")}>Laktawan</button>
+          {at >= 0 && <Link className="hero__open" href={`/salita/${set.order[at].slug}/`}>Buksan ang “{set.order[at].term}”</Link>}
+          <button type="button" className="hero__skip" onClick={() => scrollTo("salita")}>Laktawan</button>
         </motion.div>
       </div>
     </section>
