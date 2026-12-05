@@ -1,19 +1,24 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { E, CATS, joinNames } from "@/lib/derive";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, useReducedMotion } from "motion/react";
+import { E, CATS, joinNames, type Entry } from "@/lib/derive";
 import { Caret } from "./Brand";
 
-const PICKS = ["Motherboard", "Kernel", "Queue", "Hyperlink", "Inheritance", "Deadlock", "Heap", "Spaghetti Code", "Phishing", "GIGO"]
-  .filter(t => E[t]);
+/* the words you hear every day in the Philippines, as one sideways row */
+const COMMON = [
+  "Computer", "Software", "Hardware", "Motherboard", "RAM", "Storage", "Website", "AI", "Hacker",
+  "Phishing", "Malware", "Cybersecurity", "Cloud Computing", "Bandwidth", "Boot", "Error", "UPS",
+  "Ethernet", "IP Address", "Coding", "Troubleshoot", "Operating System", "System Overheating", "FAQ", "Dokumento",
+].filter(t => E[t]).map(t => E[t]);
+const N = COMMON.length;
 const TONES = ["dagat", "papel", "langit", "araw"];
+const pad = (n: number) => String(n).padStart(2, "0");
 
-function Card({ term, i }: { term: string; i: number }) {
-  const e = E[term];
+function Card({ e, i }: { e: Entry; i: number }) {
   return (
     <article className={`card card--${TONES[i % TONES.length]}`}>
       <header className="card__top">
-        <span>{String(i + 1).padStart(2, "0")} / {String(PICKS.length).padStart(2, "0")}</span>
+        <span>{pad(i + 1)} / {N}</span>
         <span>{CATS[e.cat]}</span>
       </header>
       <div className="card__word">
@@ -33,8 +38,13 @@ export default function Gallery() {
   const track = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [dist, setDist] = useState(0);
+  const [at, setAt] = useState(0);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const x = useTransform(p, v => -v * dist);
+  const bar = useSpring(p, { stiffness: 140, damping: 30, restDelta: 0.001 });
+
+  // which word is passing the middle of the screen
+  useMotionValueEvent(p, "change", v => setAt(Math.min(N - 1, Math.max(0, Math.round(v * (N - 1))))));
 
   // how far the row must travel: its width less one screen
   useEffect(() => {
@@ -48,27 +58,32 @@ export default function Gallery() {
 
   const lead = (
     <div className="gallery__lead">
-      <p className="kicker">Sampung salita</p>
-      <h2>Mga salitang araw-araw nating naririnig.</h2>
-      <p className="lead">Mula motherboard hanggang spaghetti code: ilan sa mga salitang pinili ng klase, sa sarili nilang paliwanag.</p>
+      <p className="kicker">Araw-araw</p>
+      <h2>Mga salitang naririnig natin araw-araw.</h2>
+      <p className="lead">Sa bahay, sa computer shop, sa balita: {N} salitang teknikal na bahagi na ng ating pananalita, sa paliwanag ng klase.</p>
     </div>
   );
 
   if (reduce) {
     return (
-      <section className="gallery gallery--still" data-tone aria-label="Sampung salita">
-        <div className="gallery__row">{lead}{PICKS.map((t, i) => <Card key={t} term={t} i={i} />)}</div>
+      <section className="gallery gallery--still" id="mga-salita" data-tone aria-label="Mga salitang araw-araw">
+        <div className="gallery__row">{lead}{COMMON.map((e, i) => <Card key={e.term} e={e} i={i} />)}</div>
       </section>
     );
   }
 
   return (
-    <section ref={ref} className="gallery" data-tone style={{ height: `calc(${dist}px + 100svh)` }} aria-label="Sampung salita">
+    <section ref={ref} className="gallery" id="mga-salita" data-tone style={{ height: `calc(${dist}px + 100svh)` }} aria-label="Mga salitang araw-araw">
       <div className="gallery__sticky">
         <motion.div ref={track} className="gallery__row" style={{ x }}>
           {lead}
-          {PICKS.map((t, i) => <Card key={t} term={t} i={i} />)}
+          {COMMON.map((e, i) => <Card key={e.term} e={e} i={i} />)}
         </motion.div>
+        <div className="gallery__meter" aria-hidden="true">
+          <span className="gallery__letter">{COMMON[at].letter}</span>
+          <span className="gallery__track"><motion.span style={{ scaleX: bar }} /></span>
+          <span className="gallery__count">{pad(at + 1)} / {N}</span>
+        </div>
       </div>
     </section>
   );

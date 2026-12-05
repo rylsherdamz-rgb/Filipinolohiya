@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ENTRIES, CAT_COUNTS, CATS, type Entry } from "@/lib/derive";
 import type { CatKey } from "@/lib/data";
-import { useWho } from "./who";
 import { useScrollTo } from "./scroll";
 
 export default function Glossary() {
@@ -13,7 +12,6 @@ export default function Glossary() {
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { who, setWho } = useWho();
   const scrollTo = useScrollTo();
 
   const shown = useMemo(() => {
@@ -51,14 +49,15 @@ export default function Glossary() {
   }, [groups]);
 
   const reset = () => { setQ(""); setCat(""); input.current?.focus(); };
-  const openPerson = (id: number) => { setWho(id); scrollTo("wrapped"); };
+  // a name shows just that classmate's words
+  const openPerson = (name: string) => { setCat(""); setQ(name); scrollTo("salita"); };
 
   return (
     <section className="gloss" id="salita" data-tone aria-labelledby="salita-h">
       <div className="gloss__head">
         <p className="kicker">Ang glosaryo</p>
-        <h2 id="salita-h">Lahat ng {ENTRIES.length} na salita.</h2>
-        <p className="lead">Hanapin ayon sa salita, kahulugan o pangalan. Pindutin ang <kbd>/</kbd> para maghanap kahit saan.</p>
+        <h2 id="salita-h">Hanapin ang isang salita.</h2>
+        <p className="lead">Hanapin ayon sa salita, kahulugan o pangalan, o pindutin ang pangalan ng isang kaklase. Pindutin ang <kbd>/</kbd> para maghanap kahit saan.</p>
       </div>
 
       <div className="gloss__tools">
@@ -103,9 +102,8 @@ export default function Glossary() {
             <h3 className="group__letter">{l}</h3>
             <ul className="group__list">
               {items.map(e => {
-                const mine = !!who && e.by.some(p => p.id === who.id);
                 return (
-                  <motion.li key={e.term} className={`entry${mine ? " is-mine" : ""}`}
+                  <motion.li key={e.term} className="entry"
                     initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}>
                     <p className="entry__head">
@@ -115,7 +113,7 @@ export default function Glossary() {
                     <p className="entry__by">
                       {"Pinili ni "}
                       {e.by.map((p, j) => (
-                        <span key={p.id}>{j > 0 && " at "}<button type="button" onClick={() => openPerson(p.id)}>{p.name}</button></span>
+                        <span key={p.id}>{j > 0 && " at "}<button type="button" onClick={() => openPerson(p.name)}>{p.name}</button></span>
                       ))}
                     </p>
                   </motion.li>

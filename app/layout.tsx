@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Source_Serif_4 } from "next/font/google";
+import { Archivo, Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+/* the dramatic display face: big terms and headings */
+const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-display", display: "swap" });
 const serif = Source_Serif_4({
   subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"],
   variable: "--font-serif", display: "swap",
@@ -29,7 +31,7 @@ export const viewport: Viewport = { themeColor: "#0A1F5C", viewportFit: "cover" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fil" className={`${archivo.variable} ${serif.variable}`}>
+    <html lang="fil" className={`${archivo.variable} ${display.variable} ${serif.variable}`}>
       <body>{children}</body>
     </html>
   );

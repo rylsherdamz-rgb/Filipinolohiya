@@ -3,8 +3,13 @@ import { CATS, TERMS, ROSTER, type CatKey } from "./data";
 export type Person = { id: number; name: string; first: string; words: string[] };
 export type Entry = {
   term: string; fil: string; cat: CatKey; def: string; en?: string;
-  by: Person[]; letter: string;
+  by: Person[]; letter: string; slug: string;
 };
+
+/* "Object-Oriented Programming" → "object-oriented-programming", "%d" → "percent-d" */
+export const slugify = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/%/g, "percent-").replace(/\+/g, "plus").replace(/#/g, "sharp")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /* "Last, First, M." → "First Last" */
 function displayName(raw: string) {
@@ -23,10 +28,12 @@ export const ENTRIES: Entry[] = Object.entries(TERMS)
     term, fil, cat, def, en,
     by: PEOPLE.filter(p => p.words.includes(term)),
     letter: (sortKey(term)[0] || "#").toUpperCase(),
+    slug: slugify(term),
   }))
   .sort((a, b) => sortKey(a.term).localeCompare(sortKey(b.term), "en", { sensitivity: "base" }));
 
 export const E: Record<string, Entry> = Object.fromEntries(ENTRIES.map(e => [e.term, e]));
+export const BY_SLUG: Record<string, Entry> = Object.fromEntries(ENTRIES.map(e => [e.slug, e]));
 
 export const DOUBLES = ENTRIES.filter(e => e.by.length > 1);
 export const IN_FILIPINO = ENTRIES.filter(e => e.en);

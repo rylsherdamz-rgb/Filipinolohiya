@@ -6,8 +6,7 @@ import { Wordmark } from "./Brand";
 import { useScrollTo } from "./scroll";
 
 const LINKS = [
-  { id: "kuwento", label: "Kuwento" },
-  { id: "salita", label: "Mga salita" },
+  { id: "mga-salita", label: "Mga salita" },
   { id: "klase", label: "Ang klase" },
 ] as const;
 const ease = [0.2, 0, 0, 1] as const;
@@ -46,7 +45,7 @@ export default function Header() {
     const io = new IntersectionObserver(items => {
       items.forEach(it => { if (it.isIntersecting) setActive(it.target.id); });
     }, { rootMargin: "-45% 0px -54% 0px" });
-    ["itaas", ...LINKS.map(l => l.id), "wrapped"].forEach(id => {
+    ["itaas", ...LINKS.map(l => l.id), "salita"].forEach(id => {
       const el = document.getElementById(id); if (el) io.observe(el);
     });
     return () => io.disconnect();
@@ -85,8 +84,8 @@ export default function Header() {
               <span>{l.label}</span>
             </a>
           ))}
-          <a href="#wrapped" onClick={go("wrapped")} className="top__cta" aria-current={active === "wrapped" ? "true" : undefined}>
-            Wrapped mo
+          <a href="#salita" onClick={go("salita")} className="top__cta" aria-current={active === "salita" ? "true" : undefined}>
+            Hanapin
           </a>
         </nav>
         <button type="button" className="pill top__menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(true)}>
@@ -106,7 +105,7 @@ export default function Header() {
             </div>
             <nav aria-label="Mga bahagi">
               <ol>
-                {[...LINKS, { id: "wrapped", label: "Wrapped mo" }].map((l, i) => (
+                {[...LINKS, { id: "salita", label: "Hanapin" }].map((l, i) => (
                   <motion.li key={l.id} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.6, delay: 0.15 + i * 0.06, ease }}>
                     <a href={`#${l.id}`} onClick={go(l.id)} aria-current={active === l.id ? "true" : undefined}>
