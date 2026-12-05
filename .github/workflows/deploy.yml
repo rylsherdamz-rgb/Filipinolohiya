@@ -32,7 +32,7 @@ jobs:
           PAGES_BASE_PATH: /Filipinolohiya
       - run: test -f out/index.html && grep -q '/Filipinolohiya/_next/' out/index.html
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
