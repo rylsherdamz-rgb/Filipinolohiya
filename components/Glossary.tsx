@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import { ENTRIES, CAT_COUNTS, CATS, type Entry } from "@/lib/derive";
 import type { CatKey } from "@/lib/data";
 import { useScrollTo } from "./scroll";
@@ -12,7 +11,6 @@ export default function Glossary() {
   const [letter, setLetter] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const scrollTo = useScrollTo();
 
   const shown = useMemo(() => {
@@ -54,21 +52,31 @@ export default function Glossary() {
   const openPerson = (name: string) => { setCat(""); setQ(name); scrollTo("salita"); };
 
   return (
-    <section className="gloss" id="salita" data-tone aria-labelledby="salita-h">
+    <section className="gloss" id="salita" aria-labelledby="salita-h">
+      <div className="gloss__band" data-tone>
+      <div className="gloss__wrap">
       <div className="gloss__head">
-        <p className="kicker">Ang glosaryo</p>
-        <h2 id="salita-h">Hanapin ang isang salita.</h2>
-        <p className="lead">Hanapin ayon sa salita, kahulugan o pangalan, o pindutin ang pangalan ng isang kaklase. Pindutin ang <kbd>/</kbd> para maghanap kahit saan.</p>
+        <div>
+          <p className="kicker">Ang glosaryo</p>
+          <h2 id="salita-h">Hanapin ang isang salita.</h2>
+        </div>
+        <p className="lead">Hanapin ayon sa salita, kahulugan o pangalan, o pindutin ang pangalan ng isang kaklase.</p>
       </div>
 
       <div className="gloss__tools">
+        <div className="gloss__row">
         <label className="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
           <span className="sr-only">Hanapin</span>
           <input ref={input} type="search" value={q} onChange={e => setQ(e.target.value)}
             onKeyDown={e => { if (e.key === "Escape" && q) { e.stopPropagation(); setQ(""); } }}
-            placeholder="Hanapin: salita, kahulugan o pangalan" autoComplete="off" />
+            placeholder="Salita, kahulugan o pangalan" autoComplete="off" />
+          {!q && <kbd className="search__key" aria-hidden="true">/</kbd>}
         </label>
+        <p className="gloss__count" aria-live="polite">
+          <b>{shown.length}</b>{shown.length === ENTRIES.length ? " na salita" : ` sa ${ENTRIES.length}`}
+        </p>
+        </div>
         <div className="chips" role="group" aria-label="Larangan">
           <button type="button" aria-pressed={cat === ""} onClick={() => setCat("")}>Lahat <span>{ENTRIES.length}</span></button>
           {CAT_COUNTS.map(c => (
@@ -77,10 +85,11 @@ export default function Glossary() {
             </button>
           ))}
         </div>
-        <p className="gloss__count" aria-live="polite">
-          {shown.length === ENTRIES.length ? `${shown.length} na salita` : `${shown.length} sa ${ENTRIES.length}`}
-        </p>
       </div>
+      </div>
+      </div>
+
+      <div className="gloss__body t-blue" data-tone data-dark>
 
       {groups.length > 1 && (
         <nav className="az" aria-label="Mga titik">
@@ -100,29 +109,32 @@ export default function Glossary() {
         )}
         {groups.map(([l, items]) => (
           <section key={l} className="group" id={`titik-${l}`} data-letter={l} aria-label={l}>
-            <h3 className="group__letter">{l}</h3>
+            <div className="group__side">
+              <h3 className="group__letter">{l}</h3>
+              <p className="group__n">{items.length} salita</p>
+            </div>
             <ul className="group__list">
               {items.map(e => {
                 return (
-                  <motion.li key={e.term} className="entry"
-                    initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}>
+                  <li key={e.term} className="entry">
                     <p className="entry__head">
-                      <Link href={`/salita/${e.slug}/`}><b>{e.term}</b></Link>
+                      <Link href={`/salita/${e.slug}/`}><b>{e.term}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></Link>
+                      <span className="entry__cat">{CATS[e.cat]}</span>
                     </p>
-                    <p className="entry__def"><span className="entry__cat">{CATS[e.cat]}.</span> {e.def}</p>
+                    <p className="entry__def">{e.def}</p>
                     <p className="entry__by">
                       {"Pinili ni "}
                       {e.by.map((p, j) => (
                         <span key={p.id}>{j > 0 && " at "}<button type="button" onClick={() => openPerson(p.name)}>{p.name}</button></span>
                       ))}
                     </p>
-                  </motion.li>
+                  </li>
                 );
               })}
             </ul>
           </section>
         ))}
+      </div>
       </div>
     </section>
   );

@@ -76,7 +76,8 @@ export default async function WordPage({ params }: Props) {
         </main>
       </div>
 
-      <div className="word__more" data-tone>
+      <div className="word__band t-yellow" data-tone>
+      <div className="word__more">
         {mine.map(({ p, words }) => (
           <section key={p.id} aria-labelledby={`pili-${p.id}`}>
             <h2 id={`pili-${p.id}`}>Pinili rin ni {p.first}</h2>
@@ -91,10 +92,11 @@ export default async function WordPage({ params }: Props) {
         )}
       </div>
 
-      <nav className="word__pager" aria-label="Iba pang salita" data-tone>
+      <nav className="word__pager" aria-label="Iba pang salita">
         <Link href={href(prev)} rel="prev"><span>Nauna</span><b>{prev.term}</b></Link>
         <Link href={href(next)} rel="next"><span>Susunod</span><b>{next.term}</b></Link>
       </nav>
+      </div>
 
       <footer className="word__foot" data-tone data-dark>
         <p>Isang proyekto ng BSCS 1-3, 2026. {ENTRIES.length} na salita mula sa {PEOPLE.length} na estudyante.</p>
