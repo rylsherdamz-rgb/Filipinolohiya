@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Archivo, Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -32,7 +33,11 @@ export const viewport: Viewport = { themeColor: "#0A1F5C", viewportFit: "cover" 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fil" className={`${archivo.variable} ${display.variable} ${serif.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics; the GitHub Pages build (with a base path) has no /_vercel endpoint, so skip it there */}
+        {!base && <Analytics />}
+      </body>
     </html>
   );
 }

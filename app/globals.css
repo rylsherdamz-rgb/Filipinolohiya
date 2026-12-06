@@ -263,7 +263,7 @@ h2 { font-family: var(--display); font-weight: 800; font-size: var(--fs-h2); lin
 .klase__words a:hover { background: var(--dagat); color: var(--araw); }
 
 /* ---------- footer ---------- */
-.foot { background: var(--gabi); color: #fff; padding: 4rem var(--pad) 0; overflow: clip; }
+.foot { background: var(--gabi); color: #fff; padding: 4rem var(--pad) calc(clamp(3rem, 7vw, 6rem) + env(safe-area-inset-bottom)); overflow: clip; }
 .foot__cols { max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; color: #C9D6F6; }
 .foot__cols p { max-width: 36ch; }
 .foot nav { display: flex; gap: 1.5rem; font-weight: 600; }
@@ -309,7 +309,7 @@ h2 { font-family: var(--display); font-weight: 800; font-size: var(--fs-h2); lin
 .word__pager span { font-size: var(--fs-micro); font-weight: 600; color: var(--abo); }
 .word__pager b { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 1rem + 2vw, 2.6rem); font-stretch: 88%; letter-spacing: -.02em; line-height: 1.05; overflow-wrap: anywhere; }
 
-.word__foot { background: var(--dagat); color: #C9D6F6; padding: 2.5rem max(var(--pad), calc((100% - var(--max)) / 2)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+.word__foot { background: var(--dagat); color: #C9D6F6; padding: 2.5rem max(var(--pad), calc((100% - var(--max)) / 2)) calc(clamp(3.5rem, 7vw, 5.5rem) + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
 .word__foot p { max-width: 40ch; }
 .word__foot a { font-weight: 600; text-underline-offset: 4px; }
 
