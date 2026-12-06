@@ -101,6 +101,7 @@ export default async function WordPage({ params }: Props) {
       <footer className="word__foot" data-tone data-dark>
         <p>Isang proyekto ng BSCS 1-3, 2026. {ENTRIES.length} na salita mula sa {PEOPLE.length} na estudyante.</p>
         <Link href="/">Bumalik sa simula</Link>
+        <p className="credit">Created by <a href="https://rylsher.dev" target="_blank" rel="noopener">Rylsher</a></p>
       </footer>
     </>
   );

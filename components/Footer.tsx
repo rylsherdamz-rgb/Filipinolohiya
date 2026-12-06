@@ -15,6 +15,7 @@ export default function Footer() {
         <nav aria-label="Iba pa">
           <a href="#itaas">Bumalik sa itaas</a>
         </nav>
+        <p className="credit">Created by <a href="https://rylsher.dev" target="_blank" rel="noopener">Rylsher</a></p>
       </div>
       <div className="foot__mark"><motion.div style={{ y }}><Wordmark /></motion.div></div>
     </footer>
