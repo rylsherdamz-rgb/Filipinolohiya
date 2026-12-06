@@ -19,16 +19,20 @@ const pad = (n: number) => String(n).padStart(3, "0");
 
 type Word = { t: string; x: number; y: number };
 
-/* every word, in a new order per visit, plus three depths of drifting words */
+/* every word, in a new order per visit */
 function draw(seed: number) {
   const r = rng(seed);
   const order = ENTRIES.map(e => e);
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  const layers: Word[][] = [0, 1, 2].map(() => Array.from({ length: 16 }, () => ({
+  return { order };
+}
+/* three depths of drifting words: fixed, so the first paint never jumps when the order reshuffles */
+const LAYERS: Word[][] = (() => {
+  const r = rng(7);
+  return [0, 1, 2].map(() => Array.from({ length: 16 }, () => ({
     t: ENTRIES[Math.floor(r() * N)].term, x: r() * 92, y: r() * 48,
   })));
-  return { order, layers };
-}
+})();
 /* screens of drift per screen scrolled: far words crawl, near words outrun the scroll */
 const SPEED = [0.45, 0.9, 1.6];
 
@@ -145,7 +149,7 @@ export default function Hero() {
   return (
     <section ref={ref} className="hero" data-tone data-dark id="itaas" style={{ height: `${(U + 1) * 100}svh` }}>
       <div className="hero__stage">
-        <div className="hero__drifts">{set.layers.map((w, d) => <Layer key={d} p={p} depth={d} words={w} />)}</div>
+        <div className="hero__drifts">{LAYERS.map((w, d) => <Layer key={d} p={p} depth={d} words={w} />)}</div>
         <motion.div className="hero__glow" style={{ y: sunY, scale: sunS }} aria-hidden="true" />
         <motion.div style={{ opacity: introO, y: introY }} className="hero__introwrap">{intro}</motion.div>
         {[...new Set(near)].map(i => <WordView key={set.order[i].term} p={p} i={i} e={set.order[i]} />)}
