@@ -4,6 +4,9 @@
    ROSTER keeps the sheet's order and names; terms use their
    standard spelling (e.g. "Phyton" → Python, "Fronted" → Front-end).
    TERMS: term → [Filipino salin, category, kahulugan, English gloss?]
+   A word two people chose with different meanings gets its own
+   key with a "#n" suffix (e.g. "Cryptography#2"); the suffix is
+   never shown.
    ========================================================= */
 
 export const CATS = {
@@ -69,9 +72,10 @@ export const TERMS: Record<string, [string, CatKey, string, string?]> = {
   "WAN": ["Malawak na Network", "net", "Wide Area Network: network na sumasaklaw sa malalayong lugar, gaya ng internet."],
   "PAN": ["Personal na Network", "net", "Personal Area Network: maliit na network ng mga gamit na malapit sa isang tao, gaya ng Bluetooth."],
   "LAN": ["Lokal na Network", "net", "Local Area Network: network sa loob ng isang bahay, opisina o paaralan."],
-  "Cryptography": ["Kriptograpiya", "sec", "Agham ng pagtatago ng mensahe para ang may susi lang ang makabasa."],
+  "Cryptography": ["Kriptograpiya", "sec", "Ang agham at sining ng paglikha ng mga lihim na kodigo: ang pag-aaral ng mga paraan para maitago ang mensahe. Kabaligtaran ito ng cryptanalysis, na bumabasag sa mga kodigong ito."],
   "Heuristic": ["Heuristiko", "found", "Mabilis na paraan ng paglutas ng problema: hindi laging perpekto, pero sapat na."],
-  "Cryptanalysis": ["Kriptanalisis", "sec", "Pag-aaral kung paano basagin o basahin ang naka-encrypt na mensahe."],
+  "Cryptography#2": ["Kriptograpiya", "sec", "Ang aktuwal na paggamit ng encryption sa mga sistema: pag-e-encrypt ng password, mensahe at datos gamit ang susi para manatiling ligtas habang iniimbak o ipinapadala."],
+  "Cryptanalysis": ["Kriptanalisis", "sec", "Pagsusuri at pagbasag sa naka-encrypt na mensahe nang walang susi, para mahanap ang kahinaan ng isang kodigo."],
   "Tokens": ["Token", "data", "Pinakamaliit na yunit ng teksto o code na binabasa ng compiler o ng AI."],
   "AI Automation": ["Awtomasyon gamit ang AI", "data", "Paggamit ng AI para kusang gawin ang mga gawaing dati'y mano-mano."],
   "BIOS": ["BIOS", "hw", "Unang programang tumatakbo pagbukas ng kompyuter para ihanda ang hardware."],
@@ -179,6 +183,9 @@ export const TERMS: Record<string, [string, CatKey, string, string?]> = {
   "Coding": ["Pagkokod", "prog", "Ang pagsulat ng code."],
   "Teknolohista": ["Teknolohista", "found", "Taong dalubhasa at gumagawa sa larangan ng teknolohiya.", "Technologist"],
   "Data Mining": ["Pagmimina ng Datos", "data", "Paghuhukay ng mga pattern at kaalaman mula sa napakalaking datos."],
+  "Data Analyst": ["Analista ng Datos", "data", "Taong nagsusuri at nag-aayos ng datos para makita ang mga pattern at makatulong sa pagpapasya."],
+  "Data Science": ["Agham ng Datos", "data", "Larangang pinagsasama ang estadistika, programming at AI para kumuha ng kaalaman mula sa datos."],
+  "Big Data": ["Napakalaking Datos", "data", "Datos na sobrang laki, bilis o dami ng uri kaya hindi na kaya ng karaniwang kasangkapan."],
 };
 
 /* [Name as written in the sheet, word 1, word 2, word 3] */
@@ -210,7 +217,7 @@ export const ROSTER: string[][] = [
   ["Luha, Angelica, N.", "Computer Programming", "Database", "AI"],
   ["Mahilum, Kathleen Gail, P.", "Motherboard", "Utility Software", "Bandwidth"],
   ["Maramba, Marielle, M.", "Logic", "If-else Statement", "Strings"],
-  ["Marasigan, Jarell Elijah, S.", "Dataset", "Model", "Algorithm"],
+  ["Marasigan, Jarell Elijah, S.", "Dataset", "Model", "Big Data"],
   ["Matubang, Airah, V.", "Compile", "Debug", "Domain"],
   ["Mercado, Jayden Kobe, R.", "Internet of Things", "Embedded System", "Website"],
   ["Modino, Hanah Jessica, D.", "Pointer", "Array", "Operator"],
@@ -220,7 +227,7 @@ export const ROSTER: string[][] = [
   ["Napoles, Charles Nicholas, G.", "Input", "Reference", "Hypertext"],
   ["Navarro, Camille, M.", "Paper Coding", "Computer", "Class"],
   ["Navarro, Joshua Dominic, D.", "Ruby", "System Overheating", "Microprocessor"],
-  ["Ng, Daniel, P.", "Stack", "Heap", "Cryptography"],
+  ["Ng, Daniel, P.", "Stack", "Heap", "Cryptography#2"],
   ["Oliva, Melvin, S.", "Queue", "Enqueue", "Dequeue"],
   ["Pajenago, Sofia Denisse, F.", "Syntax", "Boolean", "Constant"],
   ["Pasion, Bryan Angelo, M.", "Header", "Curly Brackets", "Indentation"],
@@ -230,11 +237,11 @@ export const ROSTER: string[][] = [
   ["Sanchez, Alexander, P.", "%d", "Deadlock", "Hash Map"],
   ["Santiago, Aisha Janin, C.", "Peripherals", "Identifiers", "Pseudocode"],
   ["Santos, Mark Francis, E.", "UPS", "Ethernet", "SATA Cable"],
-  ["Sarmiento, Stefen Kyle, D.C.", "Troubleshoot", "Variables", "Program"],
+  ["Sarmiento, Stefen Kyle, D.C.", "Troubleshoot", "Data Analyst", "Program"],
   ["Señora, Derek Daigo, C.", "Webpage", "Matrix", "Cyber"],
   ["Tamayo, Jedidia Jaspher, D.", "Terminal", "MAC Address", "Cybersecurity"],
   ["Trillanes, Karl, E.", "HTML", "Binary", "Output"],
   ["Tuno, Bernice Elliana, B.", "Byte", "ASCII", "Operating System"],
   ["Villanueva, Ray Allen, M.", "Language", "Storage", "Coding"],
-  ["Zaragosa, Sherilyn, P.", "Teknolohista", "Function", "Data Mining"],
+  ["Zaragosa, Sherilyn, P.", "Teknolohista", "Data Science", "Data Mining"],
 ];

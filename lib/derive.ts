@@ -2,7 +2,7 @@ import { CATS, TERMS, ROSTER, type CatKey } from "./data";
 
 export type Person = { id: number; name: string; first: string; words: string[] };
 export type Entry = {
-  term: string; fil: string; cat: CatKey; def: string; en?: string;
+  key: string; term: string; fil: string; cat: CatKey; def: string; en?: string;
   by: Person[]; letter: string; slug: string;
 };
 
@@ -24,15 +24,15 @@ export const PEOPLE: Person[] = ROSTER.map(([raw, ...words], i) => {
 
 const sortKey = (t: string) => t.replace(/^[^A-Za-z]+/, "");
 export const ENTRIES: Entry[] = Object.entries(TERMS)
-  .map(([term, [fil, cat, def, en]]) => ({
-    term, fil, cat, def, en,
-    by: PEOPLE.filter(p => p.words.includes(term)),
-    letter: (sortKey(term)[0] || "#").toUpperCase(),
-    slug: slugify(term),
+  .map(([key, [fil, cat, def, en]]) => ({
+    key, term: key.replace(/#\d+$/, ""), fil, cat, def, en,
+    by: PEOPLE.filter(p => p.words.includes(key)),
+    letter: (sortKey(key)[0] || "#").toUpperCase(),
+    slug: slugify(key.replace("#", " ")),
   }))
-  .sort((a, b) => sortKey(a.term).localeCompare(sortKey(b.term), "en", { sensitivity: "base" }));
+  .sort((a, b) => sortKey(a.term).localeCompare(sortKey(b.term), "en", { sensitivity: "base" }) || a.key.localeCompare(b.key));
 
-export const E: Record<string, Entry> = Object.fromEntries(ENTRIES.map(e => [e.term, e]));
+export const E: Record<string, Entry> = Object.fromEntries(ENTRIES.map(e => [e.key, e]));
 export const BY_SLUG: Record<string, Entry> = Object.fromEntries(ENTRIES.map(e => [e.slug, e]));
 
 export const DOUBLES = ENTRIES.filter(e => e.by.length > 1);

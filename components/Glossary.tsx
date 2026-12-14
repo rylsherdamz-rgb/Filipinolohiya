@@ -116,7 +116,7 @@ export default function Glossary() {
             <ul className="group__list">
               {items.map(e => {
                 return (
-                  <li key={e.term} className="entry">
+                  <li key={e.key} className="entry">
                     <p className="entry__head">
                       <Link href={`/salita/${e.slug}/`}><b>{e.term}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></Link>
                       <span className="entry__cat">{CATS[e.cat]}</span>

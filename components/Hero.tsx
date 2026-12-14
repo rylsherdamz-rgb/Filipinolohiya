@@ -152,7 +152,7 @@ export default function Hero() {
         <div className="hero__drifts">{LAYERS.map((w, d) => <Layer key={d} p={p} depth={d} words={w} />)}</div>
         <motion.div className="hero__glow" style={{ y: sunY, scale: sunS }} aria-hidden="true" />
         <motion.div style={{ opacity: introO, y: introY }} className="hero__introwrap">{intro}</motion.div>
-        {[...new Set(near)].map(i => <WordView key={set.order[i].term} p={p} i={i} e={set.order[i]} />)}
+        {[...new Set(near)].map(i => <WordView key={set.order[i].key} p={p} i={i} e={set.order[i]} />)}
         <motion.p className="hero__cue" style={{ opacity: cueO }} aria-hidden="true">
           <Caret />Mag-scroll
         </motion.p>

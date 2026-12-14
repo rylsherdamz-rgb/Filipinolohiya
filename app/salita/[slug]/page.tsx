@@ -33,7 +33,7 @@ function Words({ list }: { list: Entry[] }) {
   return (
     <ul className="word__list">
       {list.map(w => (
-        <li key={w.term}>
+        <li key={w.key}>
           <Link href={href(w)}>
             <b>{w.term}</b>
             <span>{w.def}</span>
@@ -52,10 +52,10 @@ export default async function WordPage({ params }: Props) {
   const prev = ENTRIES[(i - 1 + ENTRIES.length) % ENTRIES.length];
   const next = ENTRIES[(i + 1) % ENTRIES.length];
   // the other words each chooser picked, then more from the same field
-  const mine = e.by.map(p => ({ p, words: p.words.filter(w => w !== e.term && E[w]).map(w => E[w]) }))
+  const mine = e.by.map(p => ({ p, words: p.words.filter(w => w !== e.key && E[w]).map(w => E[w]) }))
     .filter(x => x.words.length);
-  const taken = new Set([e.term, ...mine.flatMap(x => x.words.map(w => w.term))]);
-  const field = ENTRIES.filter(w => w.cat === e.cat && !taken.has(w.term));
+  const taken = new Set([e.key, ...mine.flatMap(x => x.words.map(w => w.key))]);
+  const field = ENTRIES.filter(w => w.cat === e.cat && !taken.has(w.key));
   // start the field list just after this word, so neighbours differ page to page
   const from = field.findIndex(w => w.term.localeCompare(e.term) > 0);
   const same = [...field.slice(Math.max(0, from)), ...field.slice(0, Math.max(0, from))].slice(0, 6);

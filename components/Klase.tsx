@@ -18,7 +18,7 @@ export default function Klase() {
             <span className="klase__n">{String(i + 1).padStart(2, "0")}</span>
             <span className="klase__name">{p.name}</span>
             <span className="klase__words">
-              {p.words.map(w => E[w] ? <Link key={w} href={`/salita/${E[w].slug}/`}>{w}</Link> : <span key={w}>{w}</span>)}
+              {p.words.map(w => E[w] ? <Link key={w} href={`/salita/${E[w].slug}/`}>{E[w].term}</Link> : <span key={w}>{w}</span>)}
             </span>
           </li>
         ))}
